@@ -40,6 +40,9 @@ build-backend = "scikit_build_core.build"
 cmake.define.Python_EXECUTABLE = "{python_executable}"
 cmake.define.Python3_EXECUTABLE = "{python_executable}"
 
+[tool.phy]
+max_pyversion = "3.15"
+
 [tool.pytest.ini_options]
 norecursedirs = []
 
