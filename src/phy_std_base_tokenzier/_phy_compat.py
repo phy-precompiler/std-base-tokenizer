@@ -6,7 +6,7 @@
 import token as builtin_token
 from dataclasses import dataclass
 from enum import Enum
-from typing import Generator, Optional, Protocol, Tuple, Union, Dict
+from typing import Generator, Optional, Protocol, Tuple, Union
 
 
 class TokType(Protocol):
