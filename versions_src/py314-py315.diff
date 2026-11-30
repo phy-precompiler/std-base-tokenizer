@@ -1,0 +1,125 @@
+diff -ru py314/Python-tokenize.c py315/Python-tokenize.c
+--- py314/Python-tokenize.c	2026-11-30 16:45:59.880525400 +0800
++++ py315/Python-tokenize.c	2026-11-30 16:53:02.515280200 +0800
+@@ -1,6 +1,7 @@
+ #include "Python.h"
+ #include "errcode.h"
+ #include "internal/pycore_critical_section.h"   // Py_BEGIN_CRITICAL_SECTION
++#include "internal/pycore_tuple.h"              // _PyTuple_FromPair
+ #include "../Parser/lexer/state.h"
+ #include "../Parser/lexer/lexer.h"
+ #include "../Parser/tokenizer/tokenizer.h"
+@@ -164,7 +165,7 @@
+         goto exit;
+     }
+ 
+-    value = PyTuple_Pack(2, errstr, tmp);
++    value = _PyTuple_FromPair(errstr, tmp);
+     if (!value) {
+         result = -1;
+         goto exit;
+@@ -399,6 +400,7 @@
+ };
+ 
+ static PyModuleDef_Slot tokenizemodule_slots[] = {
++    _Py_ABI_SLOT,
+     {Py_mod_exec, tokenizemodule_exec},
+     {Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},
+     {Py_mod_gil, Py_MOD_GIL_NOT_USED},
+diff -ru py314/lexer/lexer.c py315/lexer/lexer.c
+--- py314/lexer/lexer.c	2026-11-30 16:46:32.662884300 +0800
++++ py315/lexer/lexer.c	2026-11-30 16:53:30.478475000 +0800
+@@ -1144,6 +1144,16 @@
+                     tokenizer_mode *the_current_tok = TOK_GET_MODE(tok);
+                     if (the_current_tok->quote == quote &&
+                         the_current_tok->quote_size == quote_size) {
++                        int level = tok->level - the_current_tok->curly_bracket_depth
++                                    + the_current_tok->curly_bracket_expr_start_depth;
++                        assert(level >= 0 && level < tok->level);
++                        assert(tok->parenstack[level] == '{');
++                        int lineno = tok->parenlinenostack[level];
++                        if (lineno != tok->lineno) {
++                            return MAKE_TOKEN(_PyTokenizer_syntaxerror(tok,
++                                "%c-string: expecting '}' to close '{' on line %d",
++                                TOK_GET_STRING_PREFIX(tok), lineno));
++                        }
+                         return MAKE_TOKEN(_PyTokenizer_syntaxerror(tok,
+                             "%c-string: expecting '}'", TOK_GET_STRING_PREFIX(tok)));
+                     }
+diff -ru py314/lexer/state.c py315/lexer/state.c
+--- py314/lexer/state.c	2026-11-30 16:46:32.663888200 +0800
++++ py315/lexer/state.c	2026-11-30 16:53:30.479474700 +0800
+@@ -46,6 +46,7 @@
+     tok->encoding = NULL;
+     tok->cont_line = 0;
+     tok->filename = NULL;
++    tok->module = NULL;
+     tok->decoding_readline = NULL;
+     tok->decoding_buffer = NULL;
+     tok->readline = NULL;
+@@ -76,6 +77,7 @@
+     Py_XDECREF(tok->decoding_buffer);
+     Py_XDECREF(tok->readline);
+     Py_XDECREF(tok->filename);
++    Py_XDECREF(tok->module);
+     if ((tok->readline != NULL || tok->fp != NULL ) && tok->buf != NULL) {
+         PyMem_Free(tok->buf);
+     }
+diff -ru py314/lexer/state.h py315/lexer/state.h
+--- py314/lexer/state.h	2026-11-30 16:46:32.663888200 +0800
++++ py315/lexer/state.h	2026-11-30 16:53:30.480484400 +0800
+@@ -103,6 +103,7 @@
+     int parenlinenostack[MAXLEVEL];
+     int parencolstack[MAXLEVEL];
+     PyObject *filename;
++    PyObject *module;
+     /* Stuff for checking on different tab sizes */
+     int altindstack[MAXINDENT];         /* Stack of alternate indents */
+     /* Stuff for PEP 0263 */
+diff -ru py314/tokenizer/helpers.c py315/tokenizer/helpers.c
+--- py314/tokenizer/helpers.c	2026-11-30 16:46:32.673884100 +0800
++++ py315/tokenizer/helpers.c	2026-11-30 16:53:30.489475700 +0800
+@@ -2,6 +2,7 @@
+ #include "errcode.h"
+ #include "pycore_runtime.h"       // _Py_ID()
+ #include "pycore_token.h"
++#include "pycore_tuple.h"         // _PyTuple_FromPair
+ 
+ #include "../lexer/state.h"
+ 
+@@ -86,7 +87,7 @@
+ int
+ _PyTokenizer_syntaxerror(struct tok_state *tok, const char *format, ...)
+ {
+-    // This errors are cleaned on startup. Todo: Fix it.
++    // These errors are cleaned on startup. Todo: Fix it.
+     va_list vargs;
+     va_start(vargs, format);
+     int ret = _syntaxerror_range(tok, format, -1, -1, vargs);
+@@ -148,7 +149,7 @@
+     }
+ 
+     if (PyErr_WarnExplicitObject(PyExc_SyntaxWarning, msg, tok->filename,
+-                                 tok->lineno, NULL, NULL) < 0) {
++                                 tok->lineno, tok->module, NULL) < 0) {
+         Py_DECREF(msg);
+ 
+         if (PyErr_ExceptionMatches(PyExc_SyntaxWarning)) {
+@@ -202,7 +203,7 @@
+         goto error;
+     }
+ 
+-    tuple = PyTuple_Pack(2, errstr, tmp);
++    tuple = _PyTuple_FromPair(errstr, tmp);
+     Py_DECREF(tmp);
+     if (!tuple) {
+         goto error;
+@@ -234,7 +235,7 @@
+     }
+ 
+     if (PyErr_WarnExplicitObject(category, errmsg, tok->filename,
+-                                 tok->lineno, NULL, NULL) < 0) {
++                                 tok->lineno, tok->module, NULL) < 0) {
+         if (PyErr_ExceptionMatches(category)) {
+             /* Replace the DeprecationWarning exception with a SyntaxError
+                to get a more accurate error report */
