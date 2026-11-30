@@ -17,7 +17,7 @@
 /// DO NOT include python internal headers  
 /// #include "internal/pycore_critical_section.h"   // Py_BEGIN_CRITICAL_SECTION
 /// #include "internal/pycore_tuple.h"              // _PyTuple_FromPair
-PyObject *
+static PyObject *
 _PyTuple_FromPairSteal(PyObject *first, PyObject *second)
 {
     assert(first != NULL);
@@ -41,7 +41,7 @@ _PyTuple_FromPairSteal(PyObject *first, PyObject *second)
     return (PyObject *)op;
 }
 
-PyObject *
+static PyObject *
 _PyTuple_FromPair(PyObject *first, PyObject *second)
 {
     assert(first != NULL);
