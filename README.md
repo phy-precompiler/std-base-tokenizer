@@ -122,13 +122,14 @@ If theres is issue in installing on Windows, refer to [build-on-windows](#build-
 Use this library like builtin `tokenize` module:
 
 ```python
-from io import BytesIO, StringIO
-import phy_std_base_tokenzier
+from io import StringIO
+from phy_std_base_tokenzier import StdBaseToknzer
 
 code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
 code_str_readline = StringIO(code).readline
 
-for _token in phy_std_base_tokenzier.generate_toks(code_str_readline):
+base_toknzer = StdBaseToknzer()
+for _token in base_toknzer.generate_toks(code_str_readline):
     print(_token)
 ```
 
