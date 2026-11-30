@@ -5,9 +5,9 @@ from tokenize import detect_encoding, TokenError
 import itertools
 
 # local imports; pylint: disable=import-error,no-name-in-module
-from phy_std_base_toknzer._tokenize import TokenizerIter
-from phy_std_base_toknzer._token_type import tok_name
-from phy_std_base_toknzer._phy_compat import TokInfo, TokGen, StdTokType
+from phy_std_base_tokenzier._tokenize import TokenizerIter
+from phy_std_base_tokenzier._token_type import tok_name
+from phy_std_base_tokenizer._phy_compat import TokInfo, TokGen, StdTokType
 
 
 def tokenize(readline) -> TokGen:

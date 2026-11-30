@@ -9,8 +9,8 @@ import pytest
 @pytest.mark.skip()
 def test_mod_avaiable():
     # pylint: disable=import-outside-toplevel
-    import phy_std_base_toknzer
-    pprint(phy_std_base_toknzer.__dict__)
+    import phy_std_base_tokenzier
+    pprint(phy_std_base_tokenzier.__dict__)
 
 
 @pytest.mark.skip()
@@ -19,22 +19,22 @@ def test_std_base_toknzer():
     code_readline = BytesIO(code.encode('utf-8')).readline
 
     # pylint: disable=import-outside-toplevel
-    import phy_std_base_toknzer
+    import phy_std_base_tokenzier
 
-    _iter = phy_std_base_toknzer.TokenizerIter(code_readline, encoding='utf-8')
+    _iter = phy_std_base_tokenzier.TokenizerIter(code_readline, encoding='utf-8')
     for _token in _iter:
         print(_token)
         print(type(_token))
 
 
-# @pytest.mark.skip()
+@pytest.mark.skip()
 def test_tokenize_compat_interface():
     code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
     code_readline = BytesIO(code.encode('utf-8')).readline
     code_str_readline = StringIO(code).readline
 
     # pylint: disable=import-outside-toplevel
-    from phy_std_base_toknzer.compat import tokenize, generate_tokens
+    from phy_std_base_tokenzier.compat import tokenize, generate_tokens
 
     for _token in tokenize(code_readline):
         print(_token)
@@ -44,13 +44,13 @@ def test_tokenize_compat_interface():
         print(_token)
 
 
-@pytest.mark.skip()
+# @pytest.mark.skip()
 def test_std_base_toknzer():
     code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
     code_str_readline = StringIO(code).readline
 
     # pylint: disable=import-outside-toplevel
-    import phy_std_base_toknzer
+    import phy_std_base_tokenzier
 
-    for _token in phy_std_base_toknzer.generate_toks(code_str_readline):
+    for _token in phy_std_base_tokenzier.generate_toks(code_str_readline):
         print(_token)

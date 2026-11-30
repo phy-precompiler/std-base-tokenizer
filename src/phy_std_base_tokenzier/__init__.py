@@ -12,8 +12,8 @@ __version__ = '0.1.0rc1'
 from typing import Callable
 
 # local imports
-from phy_std_base_toknzer._phy_compat import TokGen
-from phy_std_base_toknzer.compat import generate_tokens
+from phy_std_base_tokenzier._phy_compat import TokGen
+from phy_std_base_tokenzier.compat import generate_tokens
 
 
 def generate_toks(str_readline: Callable[[], str]) -> TokGen:
