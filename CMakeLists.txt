@@ -24,6 +24,8 @@ install(TARGETS _tokenize DESTINATION phy_std_base_toknzer)
 install(
   FILES src/phy_std_base_toknzer/__init__.py
         src/phy_std_base_toknzer/_tokenize.pyi
-        src/phy_std_base_toknzer/tok_def.py
+        src/phy_std_base_toknzer/_token_type.py
+        src/phy_std_base_toknzer/_phy_compat.py
+        src/phy_std_base_toknzer/compat.py
   DESTINATION phy_std_base_toknzer
 )

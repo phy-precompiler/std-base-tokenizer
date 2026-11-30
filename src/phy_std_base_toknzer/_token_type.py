@@ -1,4 +1,4 @@
-""" token type int value mapping table; the same as python 3.14 """
+""" token type int value mapping table; the same as python 3.15 """
 __all__ = ['tok_name', 'ISTERMINAL', 'ISNONTERMINAL', 'ISEOF',
            'EXACT_TOKEN_TYPES']
 

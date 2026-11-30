@@ -27,18 +27,30 @@ def test_std_base_toknzer():
         print(type(_token))
 
 
-@pytest.mark.skip()
-def test_std_base_toknzer_interface():
+# @pytest.mark.skip()
+def test_tokenize_compat_interface():
     code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
     code_readline = BytesIO(code.encode('utf-8')).readline
     code_str_readline = StringIO(code).readline
 
     # pylint: disable=import-outside-toplevel
-    import phy_std_base_toknzer
+    from phy_std_base_toknzer.compat import tokenize, generate_tokens
 
-    for _token in phy_std_base_toknzer.tokenize(code_readline):
+    for _token in tokenize(code_readline):
         print(_token)
 
     # or
-    for _token in phy_std_base_toknzer.generate_tokens(code_str_readline):
+    for _token in generate_tokens(code_str_readline):
+        print(_token)
+
+
+@pytest.mark.skip()
+def test_std_base_toknzer():
+    code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
+    code_str_readline = StringIO(code).readline
+
+    # pylint: disable=import-outside-toplevel
+    import phy_std_base_toknzer
+
+    for _token in phy_std_base_toknzer.generate_toks(code_str_readline):
         print(_token)
