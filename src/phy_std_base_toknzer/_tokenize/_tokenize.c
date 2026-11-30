@@ -16,6 +16,41 @@
 
 /// DO NOT include python internal headers  
 /// #include "internal/pycore_critical_section.h"   // Py_BEGIN_CRITICAL_SECTION
+/// #include "internal/pycore_tuple.h"              // _PyTuple_FromPair
+PyObject *
+_PyTuple_FromPairSteal(PyObject *first, PyObject *second)
+{
+    assert(first != NULL);
+    assert(second != NULL);
+
+    /// PyTupleObject *op = tuple_alloc(2);  // rewritten with public API
+    PyObject *op = PyTuple_New(2);
+
+    if (op == NULL) {
+        Py_DECREF(first);
+        Py_DECREF(second);
+        return NULL;
+    }
+    PyObject **items = op->ob_item;
+    items[0] = first;
+    items[1] = second;
+    /// GIL related macros are ignored
+    /// if (maybe_tracked(first) || maybe_tracked(second)) {
+    ///     _PyObject_GC_TRACK(op);
+    /// }
+    return (PyObject *)op;
+}
+
+PyObject *
+_PyTuple_FromPair(PyObject *first, PyObject *second)
+{
+    assert(first != NULL);
+    assert(second != NULL);
+
+    return _PyTuple_FromPairSteal(Py_NewRef(first), Py_NewRef(second));
+}
+
+/// local includes
 #include "./lexer/state.h"
 #include "./lexer/lexer.h"
 #include "./tokenizer/tokenizer.h"
@@ -340,7 +375,7 @@ _tokenizer_error(tokenizeriterobject *it)
         goto exit;
     }
 
-    value = PyTuple_Pack(2, errstr, tmp);
+    value = _PyTuple_FromPair(errstr, tmp);
     if (!value) {
         result = -1;
         goto exit;
@@ -586,6 +621,7 @@ tokenizemodule_exec(PyObject *m)
 /// };
 /// 
 /// static PyModuleDef_Slot tokenizemodule_slots[] = {
+///     _Py_ABI_SLOT,
 ///     {Py_mod_exec, tokenizemodule_exec},
 ///     /// GIL related macros are ignored
 ///     /// {Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},
