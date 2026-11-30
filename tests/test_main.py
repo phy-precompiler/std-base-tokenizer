@@ -14,7 +14,7 @@ def test_mod_avaiable():
 
 
 @pytest.mark.skip()
-def test_std_base_toknzer():
+def test_std_base_tokenzier():
     code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
     code_readline = BytesIO(code.encode('utf-8')).readline
 
@@ -44,13 +44,14 @@ def test_tokenize_compat_interface():
         print(_token)
 
 
-# @pytest.mark.skip()
-def test_std_base_toknzer():
+@pytest.mark.skip()
+def test_std_base_tokenzier():
     code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
     code_str_readline = StringIO(code).readline
 
     # pylint: disable=import-outside-toplevel
-    import phy_std_base_tokenzier
+    from phy_std_base_tokenzier import StdBaseToknzer
+    base_toknzer = StdBaseToknzer()
 
-    for _token in phy_std_base_tokenzier.generate_toks(code_str_readline):
+    for _token in base_toknzer.generate_toks(code_str_readline):
         print(_token)

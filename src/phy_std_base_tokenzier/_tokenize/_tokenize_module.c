@@ -23,7 +23,7 @@ static PyModuleDef_Slot tokenizemodule_slots[] = {
 
 static struct PyModuleDef _tokenizemodule = {
     PyModuleDef_HEAD_INIT, 
-    "std_base_toknzer",
+    "std_base_tokenzier",
     .m_size = sizeof(tokenize_state),
     .m_slots = tokenizemodule_slots,
     .m_methods = tokenize_methods,
