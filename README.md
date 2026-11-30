@@ -1,8 +1,8 @@
 # Consistent Tokenizer Across Python Versions
 
 <p align="left">
-  <a href="#"><img alt="PyPI" src="https://img.shields.io/pypi/v/phy-std-base-toknzer.svg"></a>
-  <a href="#"><img alt="Python Versions" src="https://img.shields.io/pypi/pyversions/phy-std-base-toknzer.svg"></a>
+  <a href="#"><img alt="PyPI" src="https://img.shields.io/pypi/v/phy-std-base-tokenizer.svg"></a>
+  <a href="#"><img alt="Python Versions" src="https://img.shields.io/pypi/pyversions/phy-std-base-tokenizer.svg"></a>
   <a href="#"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
 
@@ -112,7 +112,7 @@ This package has **ZERO** dependencies.
 ## Installation
 
 ```shell
-pip install phy-std-base-toknzer
+pip install phy-std-base-tokenizer
 ```
 
 If theres is issue in installing on Windows, refer to [build-on-windows](#build-on-windows) to built it by ones own.

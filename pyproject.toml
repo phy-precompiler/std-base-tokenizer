@@ -1,6 +1,6 @@
 [project]
-name = "phy-std-base-toknzer"
-version = "0.1.17"
+name = "phy-std-base-tokenizer"
+version = "0.1.0rc1"
 description = "Base tokenizer for phy project extracted from python 3.14 builtin tokenize module"
 authors = [
     {name = "alfred-du",email = "ihearmywords@hotmail.com"}
@@ -15,20 +15,20 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/phy-precompiler/std-base-toknzer"
-Repository = "https://github.com/phy-precompiler/std-base-toknzer"
-Issues = "https://github.com/phy-precompiler/std-base-toknzer/issues"
+Homepage = "https://github.com/phy-precompiler/std-base-tokenizer"
+Repository = "https://github.com/phy-precompiler/std-base-tokenizer"
+Issues = "https://github.com/phy-precompiler/std-base-tokenizer/issues"
 
 [dependency-groups]
 dev = [
     "pylint>=4.0.3",
     "pytest (>=8.4.2,<9.0.0)",
-    "scikit-build-core>=0.11.6",
 ]
 
 
