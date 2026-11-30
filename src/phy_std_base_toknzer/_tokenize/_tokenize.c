@@ -31,9 +31,12 @@ _PyTuple_FromPairSteal(PyObject *first, PyObject *second)
         Py_DECREF(second);
         return NULL;
     }
-    PyObject **items = op->ob_item;
-    items[0] = first;
-    items[1] = second;
+    /// PyObject **items = op->ob_item;
+    /// items[0] = first;
+    /// items[1] = second;
+    PyTuple_SET_ITEM(op, 0, first);
+    PyTuple_SET_ITEM(op, 1, second);
+    
     /// GIL related macros are ignored
     /// if (maybe_tracked(first) || maybe_tracked(second)) {
     ///     _PyObject_GC_TRACK(op);
