@@ -10,3 +10,6 @@ CMakeCache.txt
 CMakeFiles/
 
 uv.lock
+
+extern/
+!extern/about-extern-dir.md

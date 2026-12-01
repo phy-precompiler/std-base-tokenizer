@@ -29,6 +29,7 @@ Issues = "https://github.com/phy-precompiler/std-base-tokenizer/issues"
 dev = [
     "pylint>=4.0.3",
     "pytest (>=8.4.2,<9.0.0)",
+    "ruff>=0.17.6",
 ]
 
 
