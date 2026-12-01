@@ -11,5 +11,6 @@ CMakeFiles/
 
 uv.lock
 
+tests/output/
 extern/
 !extern/about-extern-dir.md
