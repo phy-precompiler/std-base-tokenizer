@@ -1,6 +1,6 @@
-""" token type int value mapping table; the same as python 3.15 """
-__all__ = ['tok_name', 'ISTERMINAL', 'ISNONTERMINAL', 'ISEOF',
-           'EXACT_TOKEN_TYPES']
+"""token type int value mapping table; the same as python 3.15"""
+
+__all__ = ['tok_name', 'ISTERMINAL', 'ISNONTERMINAL', 'ISEOF', 'EXACT_TOKEN_TYPES']
 
 ENDMARKER = 0
 NAME = 1
@@ -77,9 +77,11 @@ N_TOKENS = 69
 NT_OFFSET = 256
 
 
-tok_name = {value: name
-            for name, value in globals().items()
-            if isinstance(value, int) and not name.startswith('_')}
+tok_name = {
+    value: name
+    for name, value in globals().items()
+    if isinstance(value, int) and not name.startswith('_')
+}
 __all__.extend(tok_name.values())
 
 EXACT_TOKEN_TYPES = {
@@ -133,12 +135,15 @@ EXACT_TOKEN_TYPES = {
     '~': TILDE,
 }
 
+
 # pylint: disable=missing-function-docstring,invalid-name
 def ISTERMINAL(x):
     return x < NT_OFFSET
 
+
 def ISNONTERMINAL(x):
     return x >= NT_OFFSET
+
 
 def ISEOF(x):
     return x == ENDMARKER

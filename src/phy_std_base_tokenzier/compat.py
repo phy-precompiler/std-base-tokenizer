@@ -1,13 +1,14 @@
-""" These methods are strictly compatible with builtin `tokenize` module. """
+"""These methods are strictly compatible with builtin `tokenize` module."""
 
 # imports
-from tokenize import detect_encoding, TokenError
 import itertools
+from tokenize import detect_encoding, TokenError
+
+from phy_std_base_tokenzier._phy_compat import StdTokType, TokGen, TokInfo
+from phy_std_base_tokenzier._token_type import tok_name
 
 # local imports; pylint: disable=import-error,no-name-in-module
 from phy_std_base_tokenzier._tokenize import TokenizerIter
-from phy_std_base_tokenzier._token_type import tok_name
-from phy_std_base_tokenzier._phy_compat import TokInfo, TokGen, StdTokType
 
 
 def tokenize(readline) -> TokGen:
@@ -30,18 +31,14 @@ def tokenize(readline) -> TokGen:
     which tells you which encoding was used to decode the bytes stream.
     """
     encoding, consumed = detect_encoding(readline)
-    rl_gen = itertools.chain(consumed, iter(readline, b""))
+    rl_gen = itertools.chain(consumed, iter(readline, b''))
     if encoding is not None:
-        if encoding == "utf-8-sig":
+        if encoding == 'utf-8-sig':
             # BOM will already have been stripped.
-            encoding = "utf-8"
+            encoding = 'utf-8'
 
         yield TokInfo.new_std(
-            ns_type=StdTokType.ENCODING,
-            string=encoding,
-            start=(0, 0),
-            end=(0, 0),
-            line=''
+            ns_type=StdTokType.ENCODING, string=encoding, start=(0, 0), end=(0, 0), line=''
         )
 
     yield from _generate_tokens_from_c_tokenizer(rl_gen.__next__, encoding, extra_tokens=True)
@@ -62,8 +59,8 @@ def _transform_msg(msg):
     The C tokenizer is more picky than the Python one, so we need to massage
     the error messages a bit for backwards compatibility.
     """
-    if "unterminated triple-quoted string literal" in msg:
-        return "EOF in multi-line string"
+    if 'unterminated triple-quoted string literal' in msg:
+        return 'EOF in multi-line string'
     return msg
 
 
@@ -91,4 +88,3 @@ def _generate_tokens_from_c_tokenizer(source, encoding=None, extra_tokens=False)
             raise e from None
         msg = _transform_msg(e.msg)
         raise TokenError(msg, (e.lineno, e.offset)) from None
-

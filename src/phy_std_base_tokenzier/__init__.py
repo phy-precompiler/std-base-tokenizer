@@ -1,7 +1,8 @@
-""" Interfaces of module `std_base_toknzer`. 
+"""Interfaces of module `std_base_toknzer`.
 
 These methods are strictly compatible with builtin `tokenize` module.
 """
+
 __all__ = [
     'StdBaseToknzer',
 ]
@@ -17,10 +18,10 @@ from phy_std_base_tokenzier.compat import generate_tokens
 
 
 class StdBaseToknzer:
-    """ class that conform to `BaseToknzer` protocol """
+    """class that conform to `BaseToknzer` protocol"""
 
     def generate_toks(self, str_readline: Callable[[], str]) -> TokGen:
-        """ rename method name from `generate_tokens` (builtin tokenize module compatible) 
-        to `generate_toks` (base tokenizer protocol) 
+        """rename method name from `generate_tokens` (builtin tokenize module compatible)
+        to `generate_toks` (base tokenizer protocol)
         """
         return generate_tokens(str_readline)

@@ -125,7 +125,7 @@ Use this library like builtin `tokenize` module:
 from io import StringIO
 from phy_std_base_tokenzier import StdBaseToknzer
 
-code = '''print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n'''
+code = """print(f"hello world to {greeter}!")\ntemplate=t"input a {name}"\n"""
 code_str_readline = StringIO(code).readline
 
 base_toknzer = StdBaseToknzer()
